@@ -265,6 +265,19 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Play once when visible ---------- */
+/* Rotating word in the hero headline. Stays on the first word with reduced motion. */
+{
+  const box = $('.rotate'), ws = [...box.children]; let i = 0;
+  const next = () => {
+    if (!document.hidden && !reduced.matches) {
+      box.style.setProperty('--word-move', M.wordMove + 'ms'); box.classList.add('run');
+      const old = ws[i]; i = (i + 1) % ws.length;
+      ws.forEach(w => w.classList.remove('off')); old.classList.replace('on', 'off'); ws[i].classList.add('on');
+    }
+    setTimeout(next, M.wordHold + M.wordMove);
+  };
+  setTimeout(next, M.wordHold);
+}
 function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
 $$('.stat b').forEach((b, i) => { const n = +b.dataset.n; b.textContent = reduced.matches ? n + '%' : '0%'; once(b, .6, () => { const t0 = performance.now() + (desktop.matches ? i * 120 : 0); if (reduced.matches) return; (function f(t) { const p = clamp((t - t0) / M.countUp); b.textContent = Math.round(n * EASE.easeOutCubic(p)) + '%'; if (p < 1) requestAnimationFrame(f); })(t0); }); });
 once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));

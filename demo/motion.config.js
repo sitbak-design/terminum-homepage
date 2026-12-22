@@ -15,6 +15,9 @@ window.MOTION_DEFAULTS = {
 
   introStep: 520,           // time between two deployment steps completing on load
 
+  wordHold: 2000,           // hero headline: time each rotating word stays (SaaS, App, Agent)
+  wordMove: 600,            // time one word takes to replace the previous one
+
   statementScroll: 1400,    // pinned word fill
   statementEase: 'linear',
 

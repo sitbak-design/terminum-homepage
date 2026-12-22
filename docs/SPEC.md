@@ -74,6 +74,8 @@ Scroll animations are a direct function of scroll position, so they run in both 
 | Hold on deployment failed | `heroHold3` | 900px |
 | Delay between blueprint cards | `cardStagger` | 0.06 of the 500px |
 | Deployment steps on load | `introStep` | 520ms each |
+| Headline word stays | `wordHold` | 2000ms |
+| Headline word change | `wordMove` | 600ms |
 | Statement fill | `statementScroll` | 1400px, linear |
 | Accordion item | `accordionStep` | 700px each, plus a 100px buffer (accordionBuffer) and a 500ms minimum time (accordionDwell) |
 | Processing chip | `flowStep` | 420ms each |
@@ -98,6 +100,13 @@ The hero stays pinned under the navigation bar for 2800px of scroll while the bl
 | 1400 to 1900px | Transition to “or is it?”. |
 | 1900 to 2800px | Deployment failed, still. |
 | After 2800px | The rest of the page passes over the pinned panel, then normal scroll. |
+
+### Rotating headline word
+
+- The last word of the headline rotates between “SaaS.”, “App.” and “Agent.”, then starts again. The full stop belongs to the word.
+- Each word stays for 2000ms and the change takes 600ms. In the first 50% the old word moves up by 0.45em and fades out, ease-in. From 45% to 100% the new word fades in and rises from 0.45em below, `cubic-bezier(.2, .7, .2, 1)`. The two words never overlap.
+- Stack the words in one grid cell, so the line is always as wide as the longest word and nothing around it moves.
+- Screen readers get one fixed sentence that ends with “SaaS, app or agent.” With reduced motion the word stays on “SaaS.”
 
 ### On load
 
@@ -230,6 +239,7 @@ Test at 1600 × 900, 1280 × 720, 834 × 1112 and 390 × 844, in light and dark.
 - [ ] The hero stays pinned for 2800px and each moment starts at the scroll position in the table.
 - [ ] Scrolling back plays every hero moment in reverse.
 - [ ] The deployment card centre does not move on desktop.
+- [ ] The hero headline keeps its line breaks and height with all three rotating words.
 - [ ] The headline does not move when “or is it?” appears.
 - [ ] The stats section slides over the pinned panel with no gap or jump.
 - [ ] The statement is empty when it pins and full when it releases.

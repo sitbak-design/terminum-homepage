@@ -12,6 +12,12 @@ The annotations on the Homepage page of the Figma file, as of December 22, 2026,
 
 - Links to sections of this page scroll smoothly to the section, stopping right below the navigation bar. 1200ms, ease-in-out cubic, shorter for short distances. Any scroll or touch from the user cancels it. Same behaviour in the mobile menu.
 
+### [Hero headline](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-324)
+
+- The last word rotates between "SaaS.", "App." and "Agent.", then starts again. Each word stays 2000ms and the change takes 600ms: the old word moves up and fades out, then the new one comes in from below.
+- Keep the space of the longest word so nothing moves. With reduced motion it stays on "SaaS."
+- Same behaviour on tablet and mobile.
+
 ### [Hero visual](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-427)
 
 - This component transforms as the user scrolls. The animation gives the impression of a screen hijack.
