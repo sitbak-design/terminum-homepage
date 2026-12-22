@@ -1,0 +1,197 @@
+/* Design tokens, generated from the variables in the Figma file.
+   Names match the CSS name shown on each Figma variable. Light is the default; set data-theme="dark" on the root for dark. */
+:root {
+  color-scheme: light;
+  --color-bg-page: #efefef;
+  --color-bg-section: #f9f9f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-muted: #efefef;
+  --color-bg-control: #e6e6e6;
+  --color-bg-control-active: #ffffff;
+  --color-bg-tag: #dbdbdb;
+  --color-bg-inverse: #111114;
+  --color-bg-brand: #0000fd;
+  --color-bg-brand-panel: #0000fd;
+  --color-bg-accent: #ccfc02;
+  --color-bg-highlight: #e6fb8a;
+  --color-bg-success-soft: #f1fbf4;
+  --color-bg-success-tag: #dcf5e4;
+  --color-bg-danger: #fd4a4a;
+  --color-bg-success: #16a34a;
+  --color-bg-mark: #efefef;
+  --color-text-primary: #111114;
+  --color-text-secondary: #5b5b66;
+  --color-text-ghost: #e0e0e0;
+  --color-text-accent: #0000fd;
+  --color-text-on-brand: #ffffff;
+  --color-text-on-brand-muted: #c9c9ff;
+  --color-text-on-brand-accent: #ccfc02;
+  --color-text-on-inverse: #ffffff;
+  --color-text-success: #16a34a;
+  --color-text-danger: #dc2626;
+  --color-border-default: #d8d8d8;
+  --color-border-strong: #b8b8bc;
+  --color-border-focus: #0000fd;
+  --color-border-danger: #dc2626;
+  --color-border-success: #16a34a;
+  --color-border-on-brand: #ffffff;
+  --color-shadow-text: #00000040;
+  --color-shadow-soft: #0000001a;
+  --color-shadow-contact: #00000029;
+  --color-shadow-card: #00000080;
+  --color-shadow-brand: #0000fd30;
+  --color-shadow-inverse: #11111436;
+  --color-shadow-inset: #0000001f;
+  --color-shadow-edge: #ffffffd9;
+
+  /* Mobile first: these are the values below 768px */
+  --layout-panel-gutter: 8px;
+  --layout-gutter: 20px;
+  --layout-container: 350px;
+  --layout-section: 80px;
+  --layout-section-compact: 48px;
+  --layout-stack: 32px;
+  --layout-columns: 32px;
+  --font-size-display: 44px;
+  --font-size-h1: 40px;
+  --font-size-hero: 40px;
+  --font-size-h2: 32px;
+  --font-size-h3: 28px;
+  --font-size-quote: 22px;
+  --font-size-stat: 56px;
+  --font-size-title-lg: 18px;
+  --font-size-title-md: 17px;
+  --font-size-body-xl: 17px;
+  --font-size-body-lg: 17px;
+  --font-size-body-md: 16px;
+  --font-size-body-sm: 14px;
+  --font-size-label: 14px;
+  --font-size-caption: 12px;
+  --font-size-eyebrow: 12px;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-160: 160px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  --font-family-heading: Manrope, system-ui, sans-serif;
+  --font-family-text: Geist, system-ui, sans-serif;
+  --font-family-mono: "DM Mono", ui-monospace, monospace;
+
+  --effect-text: 0 4px 20px var(--color-shadow-text);
+  --effect-card: 0 20px 36px -12px var(--color-shadow-card);
+  --effect-panel: 0 16px 32px var(--color-shadow-soft);
+  --effect-button-brand: 0 10px 12px -4px var(--color-shadow-brand);
+  --effect-button-inverse: 0 10px 12px -4px var(--color-shadow-inverse);
+  --effect-button-secondary: 0 4px 4px var(--color-shadow-soft), 0 1px 1px var(--color-shadow-contact);
+  --effect-inset-control: inset 0 1px 2px var(--color-shadow-inset), 0 1px 1px var(--color-shadow-edge);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-page: #0b0b0d;
+  --color-bg-section: #141417;
+  --color-bg-surface: #1a1a1e;
+  --color-bg-surface-muted: #232328;
+  --color-bg-control: #232328;
+  --color-bg-control-active: #3a3a41;
+  --color-bg-tag: #2c2c32;
+  --color-bg-inverse: #efefef;
+  --color-bg-brand: #2e2eff;
+  --color-bg-highlight: #0000fd;
+  --color-bg-success-soft: #0e2217;
+  --color-bg-success-tag: #12301e;
+  --color-bg-danger: #dc2626;
+  --color-text-primary: #efefef;
+  --color-text-secondary: #a6a6b0;
+  --color-text-ghost: #2c2c32;
+  --color-text-accent: #ccfc02;
+  --color-text-on-inverse: #111114;
+  --color-text-success: #3dd675;
+  --color-text-danger: #ff8a8a;
+  --color-border-default: #2c2c32;
+  --color-border-strong: #45454d;
+  --color-border-focus: #2e2eff;
+  --color-border-danger: #ff8a8a;
+  --color-border-success: #3dd675;
+  --color-shadow-text: #00000000;
+  --color-shadow-soft: #00000066;
+  --color-shadow-contact: #00000066;
+  --color-shadow-card: #000000cc;
+  --color-shadow-brand: #2e2eff4d;
+  --color-shadow-inverse: #00000000;
+  --color-shadow-inset: #00000066;
+  --color-shadow-edge: #ffffff0f;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --layout-panel-gutter: 12px;
+    --layout-gutter: 40px;
+    --layout-container: 754px;
+    --layout-section: 112px;
+    --layout-section-compact: 64px;
+    --layout-stack: 48px;
+    --font-size-display: 60px;
+    --font-size-h1: 54px;
+    --font-size-hero: 52px;
+    --font-size-h2: 40px;
+    --font-size-h3: 34px;
+    --font-size-quote: 24px;
+    --font-size-stat: 60px;
+    --font-size-title-lg: 20px;
+    --font-size-title-md: 18px;
+    --font-size-body-xl: 18px;
+    --font-size-body-lg: 18px;
+    --font-size-label: 13px;
+    --font-size-eyebrow: 13px;
+  }
+}
+
+/* Desktop. Hero, h1 and display headlines scale with the viewport up to 1600px */
+@media (min-width: 1200px) {
+  :root {
+    --layout-gutter: 52px;
+    --layout-container: 1240px;
+    --layout-section: 160px;
+    --layout-section-compact: 80px;
+    --layout-stack: 64px;
+    --layout-columns: 64px;
+    --font-size-display: clamp(50px, 4.75vw, 76px);
+    --font-size-h1: clamp(50px, 4.25vw, 68px);
+    --font-size-hero: clamp(46px, 3.75vw, 60px);
+    --font-size-h2: 48px;
+    --font-size-h3: 40px;
+    --font-size-quote: 27px;
+    --font-size-stat: 72px;
+    --font-size-body-xl: 20px;
+  }
+}
+
+/* Large body copy is 16px from 1100 to 1400px */
+@media (min-width: 1100px) and (max-width: 1400px) {
+  :root {
+    --font-size-body-xl: 16px;
+    --font-size-body-lg: 16px;
+  }
+}

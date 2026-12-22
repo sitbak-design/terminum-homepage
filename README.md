@@ -1,10 +1,19 @@
-# Terminum homepage
+# Terminum website
 
-The build spec and a working demo of the Terminum homepage, with its scroll animations and its desktop, tablet and mobile layouts.
+Everything needed to build the Terminum website: specs, design tokens, reference images and a working demo of the homepage with its scroll animations.
 
-- [docs/SPEC.md](docs/SPEC.md): the build spec. Start here.
-- [docs/FIGMA-ANNOTATIONS.md](docs/FIGMA-ANNOTATIONS.md): the Figma annotations as text.
-- [demo/](demo): the demo. Plain HTML, CSS and JavaScript, no build step and no dependencies.
+**Implementing this with an AI agent? Point it to [AGENTS.md](AGENTS.md).**
+
+| Path | What it is |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Instructions for the implementing agent: reading order, rules, order of work |
+| [docs/SPEC.md](docs/SPEC.md) | Homepage build spec: layout, motion, responsive behaviour, acceptance checklist |
+| [docs/COMPONENTS.md](docs/COMPONENTS.md) | Components, variants and text styles |
+| [docs/PAGES.md](docs/PAGES.md) | Team and Contact pages, including the form |
+| [docs/FIGMA-ANNOTATIONS.md](docs/FIGMA-ANNOTATIONS.md) | The Figma annotations as text |
+| [docs/images/](docs/images) | Reference images of the homepage and the Contact page |
+| [tokens/](tokens) | Design tokens as CSS and JSON, light and dark |
+| [demo/](demo) | Homepage demo. Plain HTML, CSS and JavaScript, no build step |
 
 ## Run the demo
 
@@ -20,7 +29,7 @@ Open http://localhost:8000.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Markup and copy |
-| `styles.css` | Tokens (same names as the Figma variables), layout, light and dark themes |
+| `styles.css` | Tokens (shortened names, see `docs/COMPONENTS.md`), layout, light and dark themes |
 | `motion.config.js` | Every scroll distance, duration and easing |
 | `main.js` | Scroll animations and interactions |
 | `tuner.js`, `tuner.css` | The "Tune motion" review panel. Do not ship these. |

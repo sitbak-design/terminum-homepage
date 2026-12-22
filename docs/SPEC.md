@@ -10,6 +10,8 @@ Rebuild the Terminum homepage so that it looks like the Figma file and moves lik
 | --- | --- |
 | [Figma file](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-291) | Layout, components, variables, copy. Read the annotations on the frames. |
 | [Demo](../demo) | Motion, responsive behaviour, interaction. Plain HTML, CSS and JavaScript, no libraries. |
+| [Components and type](COMPONENTS.md), [tokens](../tokens/tokens.css) | Component variants, text styles, token values. |
+| [Team and Contact](PAGES.md) | The other two pages. |
 | [Motion values](../demo/motion.config.js) | Every distance, duration and easing in one file. |
 | [Figma annotations](FIGMA-ANNOTATIONS.md) | The annotations as text, with a link to each layer. |
 
@@ -46,7 +48,7 @@ The page has three layouts. The navigation bar is sticky on all of them, and one
 | Stat number | 72px | 60px | 56px |
 
 - From 1100 to 1400px wide, large body copy (Body XL and Body LG) is 16px. Outside that range it is 20px and 18px on desktop, 18px on tablet and 17px on mobile. Headings use Manrope, UI text uses Geist, labels and code use DM Mono. All three are self-hosted in `fonts/`.
-- Use the Figma variable names as CSS variables. `styles.css` already does, for light and dark: `color/bg/page` is `--bg-page`.
+- Use the CSS variables in [tokens.css](../tokens/tokens.css), which carry the Figma names: `color/bg/page` is `--color-bg-page`. The demo's own CSS uses shorter names.
 - Navigation links collapse into a full-screen menu on tablet and mobile. Mobile also shortens “Register Today” to “Register” and moves “Log in” into the menu.
 - The logo is one component for light and dark: blue outline, white computer, wordmark in the text colour. The outline is `#0000FD` in light and `#2E2EFF` in dark.
 
