@@ -104,19 +104,18 @@ function measure() {
   $$('.blue').forEach(b => { if (b.offsetHeight) b.style.setProperty('--s', Math.min(1, (b.offsetHeight - 24) / 990, b.offsetWidth * (mobile.matches ? .84 : .9) / 420)); });
   $$('.tabs').forEach(moveThumb);
 }
-/* The card loops on its own: steps complete one by one -> pause -> live -> hold -> start again.
-   It stops while the panel is off screen. With reduced motion it shows the live state and does not move. */
+/* The card plays once, the first time a quarter of the panel is visible: steps complete one by one -> pause -> live.
+   It stays on live. With reduced motion it shows the live state from the start. */
 function setStep(i, s) { const li = introSteps[i]; li.className = s; $('time', li).textContent = s === 'done' ? li.dataset.t : s === 'run' ? 'Running' : ''; }
 function setLive(on) { deploy.classList.toggle('live', on); window.dispatchEvent(new CustomEvent('herocard', { detail: on ? 'Live' : 'Deploying' })); }
-function playSteps(delay = 0) {
+function playSteps() {
   clearTimers(deploy); setLive(false); introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
-  introSteps.forEach((_, i) => later(deploy, () => { setStep(i, 'done'); if (introSteps[i + 1]) setStep(i + 1, 'run'); }, delay + M.introStep * (i + 1.4)));
-  later(deploy, holdLive, delay + M.introStep * (introSteps.length + .4) + M.cardReady);
+  introSteps.forEach((_, i) => later(deploy, () => { setStep(i, 'done'); if (introSteps[i + 1]) setStep(i + 1, 'run'); }, M.introStep * (i + 1.4)));
+  later(deploy, () => setLive(true), M.introStep * (introSteps.length + .4) + M.cardReady);
 }
-function holdLive() { clearTimers(deploy); setLive(true); later(deploy, () => playSteps(M.cardMove), M.cardMove + M.cardLive); }
 function startCard() {
   if (reduced.matches) { introSteps.forEach((_, i) => setStep(i, 'done')); setLive(true); return; }
-  new IntersectionObserver(es => { if (!es.at(-1).isIntersecting) clearTimers(deploy); else deploy.classList.contains('live') ? holdLive() : playSteps(); }, { threshold: .25 }).observe(panel);
+  once(panel, .25, playSteps);
 }
 
 /* ---------- Statement ---------- */

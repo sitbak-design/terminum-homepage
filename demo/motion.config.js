@@ -3,11 +3,10 @@
 window.MOTION_DEFAULTS = {
   smoothing: 90,            // time constant of the scroll follow. 0 = locked to the scrollbar
 
-  // Hero: the deployment card changes on its own, in a loop. It does not depend on scroll
+  // Hero: the deployment card changes on its own, once, and stays on Live. It does not depend on scroll
   introStep: 520,           // time between two deployment steps completing
   cardReady: 600,           // pause after the last step, before the card changes
-  cardMove: 700,            // time the card takes to change from Deploying to Live, and back
-  cardLive: 5000,           // time the Live card stays before the loop starts again
+  cardMove: 700,            // time the card takes to change from Deploying to Live
 
   statementScroll: 1400,    // pinned word fill
   statementEase: 'linear',

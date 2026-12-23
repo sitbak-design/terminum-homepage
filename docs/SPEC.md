@@ -69,8 +69,7 @@ Scroll animations are a direct function of scroll position, so they run in both 
 | Scroll smoothing | `smoothing` | 90ms |
 | Deployment step in the hero card | `introStep` | 520ms each |
 | Pause before the card changes | `cardReady` | 600ms |
-| Card changes to Live, and back | `cardMove` | 700ms, `cubic-bezier(.65, 0, .35, 1)` |
-| Live card stays | `cardLive` | 5000ms |
+| Card changes to Live | `cardMove` | 700ms, `cubic-bezier(.65, 0, .35, 1)` |
 | Statement fill | `statementScroll` | 1400px, linear |
 | Accordion item | `accordionStep` | 700px each, plus a 100px buffer (accordionBuffer) and a 500ms minimum time (accordionDwell) |
 | Processing chip | `flowStep` | 420ms each |
@@ -85,7 +84,7 @@ easeInOutCubic = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 
 ## Hero
 
-The hero does not react to scroll. It is a normal section that scrolls away with the page. The only motion is the deployment card, which changes by itself from “Deploying” to “Live” in a loop.
+The hero does not react to scroll. It is a normal section that scrolls away with the page. The only motion is the deployment card, which changes by itself from “Deploying” to “Live”. It plays once and does not loop.
 
 ### Layout
 
@@ -94,20 +93,20 @@ The hero does not react to scroll. It is a normal section that scrolls away with
 - The agent command box now sits in the hero, below the buttons. It is no longer in “Your first deployment”.
 - The stone photo and the lime block stay in place.
 
-### Card loop
+### Card animation
+
+Start it the first time 25% of the panel is visible.
 
 1. The card shows five steps. Each one turns from spinner to green check, 520ms apart. The first check appears after about 730ms.
 2. When the last step is checked, wait 600ms.
 3. The card changes to “Live” in 700ms.
-4. The “Live” card stays for 5000ms.
-5. The card changes back in 700ms with all steps reset, and the loop starts again.
+4. The “Live” card stays. It does not go back or play again until the page is reloaded.
 
 ### Card change
 
 - The card keeps its centre and changes from 472 × 356 to 434 × 470.
 - The steps and the “Deploying” tag fade out in the first 40% of the change. The publish summary and the “Live” tag fade in between 30% and 80%.
 - When the panel is too small for the card, scale the whole card down as one piece.
-- Stop the loop when less than 25% of the panel is visible. When it comes back, start again from the current card.
 
 ## Stats and statement
 
@@ -155,7 +154,7 @@ The hero does not react to scroll. It is a normal section that scrolls away with
 
 ## Tablet and mobile
 
-- The hero stacks: copy first, then the blue panel. The hero is not pinned. The panel is 620px tall on tablet and 420px on mobile, and plays the same card loop.
+- The hero stacks: copy first, then the blue panel. The hero is not pinned. The panel is 620px tall on tablet and 420px on mobile, and plays the same card animation.
 - The statement pins and fills the same way as on desktop.
 - How it works is a regular accordion with no pinning. Each item contains its own copy and its own UI visual, which plays when the item opens. The first item is open on load.
 
@@ -202,7 +201,7 @@ The demo and Figma contain copy and numbers that the client has not confirmed.
 Test at 1600 × 900, 1280 × 720, 834 × 1112 and 390 × 844, in light and dark.
 
 - [ ] The hero scrolls away like any other section and does not change with scroll.
-- [ ] The card goes from “Deploying” to “Live” and back on its own, with the timing in the table.
+- [ ] The card goes from “Deploying” to “Live” on its own, once, and stays on “Live”.
 - [ ] The card centre does not move while its size changes.
 - [ ] The agent command box is in the hero and works for Claude, Codex and Gemini CLI.
 - [ ] The statement is empty when it pins and full when it releases.

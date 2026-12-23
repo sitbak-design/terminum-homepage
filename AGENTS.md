@@ -38,7 +38,7 @@ If two sources still disagree, ask. Do not guess.
 1. Tokens, fonts and the light and dark themes.
 2. Shared components, navigation and footer.
 3. The homepage as a static page at all three breakpoints.
-4. Homepage motion, in page order: hero card loop, statement, how it works, then the smaller animations.
+4. Homepage motion, in page order: hero card, statement, how it works, then the smaller animations.
 5. Team and Contact, with the form states.
 6. The acceptance checklist in the spec, at every size it lists.
 

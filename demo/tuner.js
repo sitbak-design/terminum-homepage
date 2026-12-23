@@ -3,7 +3,7 @@
 const M = window.MOTION, D = window.MOTION_DEFAULTS, KEY = 'terminum-motion-v2';
 try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) if (k in D) M[k] = s[k]; } catch {}
 const groups = {
-  'Hero card (ms)': [['introStep', 'Each deployment step', 100, 1500, 20], ['cardReady', 'Pause before Live', 0, 3000, 100], ['cardMove', 'Change to Live', 200, 2000, 50], ['cardLive', 'Live card stays', 1000, 12000, 250]],
+  'Hero card (ms)': [['introStep', 'Each deployment step', 100, 1500, 20], ['cardReady', 'Pause before Live', 0, 3000, 100], ['cardMove', 'Change to Live', 200, 2000, 50]],
   'Acceleration': [['navEase', 'Nav link scroll'], ['statementEase', 'Statement fill'], ['smoothing', 'Scroll smoothing (ms)', 0, 400, 10]],
   'Other scroll (px)': [['statementScroll', 'Statement fill', 200, 3000, 50], ['accordionStep', 'Per accordion item', 150, 1600, 50], ['accordionBuffer', 'Accordion buffer', 0, 400, 10]],
   'Timing (ms)': [['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['countUp', 'Count up', 200, 4000, 100], ['navScroll', 'Nav link scroll', 300, 3000, 100]]

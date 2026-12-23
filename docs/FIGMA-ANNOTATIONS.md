@@ -15,9 +15,9 @@ The annotations on the Homepage page of the Figma file, as of December 23, 2026,
 ### [Hero, deploying](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11445) and [Hero, live](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11598)
 
 - The hero does not change with scroll. It scrolls away with the page.
-- The card changes by itself, in a loop: the five steps complete 520ms apart, 600ms pause, 700ms change to the "Live" card, 5000ms hold, then back to the start.
+- The card changes by itself, once: the five steps complete 520ms apart, 600ms pause, 700ms change to the "Live" card. It stays on "Live" and does not loop.
 - The card keeps its centre. The panel, the stone photo and the lime block do not move.
-- With reduced motion, show the "Live" card and do not loop.
+- With reduced motion, show the "Live" card from the start.
 
 ### [Statement text](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10407)
 
@@ -77,4 +77,4 @@ The annotations on the Homepage page of the Figma file, as of December 23, 2026,
 
 ### [Hero visual, tablet](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-1408) and [mobile](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-2190)
 
-- Same card loop as desktop. The panel is not pinned and does not change with scroll.
+- Same card animation as desktop, played once. The panel is not pinned and does not change with scroll.
