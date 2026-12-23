@@ -8,6 +8,10 @@ window.MOTION_DEFAULTS = {
   cardReady: 600,           // pause after the last step, before the card changes
   cardMove: 700,            // time the card takes to change from Deploying to Live
 
+  wordHold: 2000,           // hero headline: time each rotating word stays (app, agent, SaaS)
+  wordMove: 800,            // time the letters take to shuffle into the next word
+  wordGlyph: 50,            // time each random letter shows during the shuffle
+
   statementScroll: 1400,    // pinned word fill
   statementEase: 'linear',
 

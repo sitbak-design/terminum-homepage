@@ -67,6 +67,8 @@ Scroll animations are a direct function of scroll position, so they run in both 
 | Setting | Config key | Value |
 | --- | --- | --- |
 | Scroll smoothing | `smoothing` | 90ms |
+| Headline word stays | `wordHold` | 2000ms |
+| Headline word shuffle | `wordMove`, `wordGlyph` | 800ms, a new random letter every 50ms |
 | Deployment step in the hero card | `introStep` | 520ms each |
 | Pause before the card changes | `cardReady` | 600ms |
 | Card changes to Live | `cardMove` | 700ms, `cubic-bezier(.65, 0, .35, 1)` |
@@ -84,14 +86,24 @@ easeInOutCubic = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 
 ## Hero
 
-The hero does not react to scroll. It is a normal section that scrolls away with the page. The only motion is the deployment card, which changes by itself from “Deploying” to “Live”. It plays once and does not loop.
+The hero does not react to scroll. It is a normal section that scrolls away with the page. It has two motions that run by themselves. The last word of the first headline sentence rotates in a loop. The deployment card changes from “Deploying” to “Live” once and does not loop.
 
 ### Layout
 
 - Desktop has two equal columns: copy on the left, blue panel on the right. The panel is 50vw minus the 12px margin. The section is at least one stage tall, up to 920px, and grows if the copy needs more room.
-- The headline is “Deploy your app. Our agent keeps it running”, with the highlight behind “running”. On desktop it is at most 11.4em wide, so “running” sits on its own line at 1600px.
+- The headline is “Deploy your app. Our agent keeps it running”, with the highlight behind “running”. The word “app.” rotates, as described below. On desktop it is at most 11.4em wide, so “running” sits on its own line at 1600px.
 - The agent command box now sits in the hero, below the buttons. It is no longer in “Your first deployment”.
 - The stone photo and the lime block stay in place.
+
+### Rotating headline word
+
+- The word after “Deploy your” rotates between “app.”, “agent.” and “SaaS.”, then starts again. The full stop belongs to the word. “Our agent keeps it running” never changes.
+- Each word stays for 2000ms, then its letters shuffle into the next word in 800ms. Every letter that is shuffling shows a new random letter every 50ms. There is no slide and no fade.
+- The letters start and settle from left to right. Letter `c` starts at `c / longer length × 0.3` of the time and settles at `0.4 + 0.6 × c / new length`. When the next word is shorter, the extra letters disappear 0.3 after they start.
+- Use only `bcdghnpqsvxz` as random letters. The first one is a capital only when the next word starts with a capital (“SaaS.”).
+- Nothing around the word moves. Hidden copies of the three words reserve the width of the longest one, and the visible word sits on top. “your” and the word stay on the same line.
+- Do not start a new change while the browser tab is hidden.
+- Screen readers get one fixed sentence: “Deploy your SaaS, app or agent. Our agent keeps it running”. With reduced motion the word stays on “app.”
 
 ### Card animation
 
@@ -173,7 +185,7 @@ Where the Figma tablet and mobile frames differ from desktop, follow desktop:
 
 **Accessibility**
 
-- With `prefers-reduced-motion`, the hero card shows “Live” and does not change, the statement is already full, the stats show their final value, and timed sequences finish at once.
+- With `prefers-reduced-motion`, the headline word stays on “app.”, the hero card shows “Live” and does not change, the statement is already full, the stats show their final value, and timed sequences finish at once.
 - Tabs use `role="tab"` with arrow keys. Accordion buttons set `aria-expanded`. Every control shows a visible focus ring.
 - The hero panel is an illustration. Give it one text description and hide its content from screen readers.
 - The statement is read as one sentence by screen readers, not word by word.
@@ -201,6 +213,7 @@ The demo and Figma contain copy and numbers that the client has not confirmed.
 Test at 1600 × 900, 1280 × 720, 834 × 1112 and 390 × 844, in light and dark.
 
 - [ ] The hero scrolls away like any other section and does not change with scroll.
+- [ ] The headline word rotates between “app.”, “agent.” and “SaaS.”, and the headline keeps its height and line breaks at every size.
 - [ ] The card goes from “Deploying” to “Live” on its own, once, and stays on “Live”.
 - [ ] The card centre does not move while its size changes.
 - [ ] The agent command box is in the hero and works for Claude, Codex and Gemini CLI.

@@ -15,6 +15,7 @@ The annotations on the Homepage page of the Figma file, as of December 23, 2026,
 ### [Hero, deploying](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11445) and [Hero, live](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11598)
 
 - The hero does not change with scroll. It scrolls away with the page.
+- The word after "Deploy your" rotates between "app.", "agent." and "SaaS.", then starts again. Each word stays 2000ms and the change takes 800ms: the letters shuffle through random letters and settle into the next word from left to right. Nothing around the word moves. With reduced motion it stays on "app."
 - The card changes by itself, once: the five steps complete 520ms apart, 600ms pause, 700ms change to the "Live" card. It stays on "Live" and does not loop.
 - The card keeps its centre. The panel, the stone photo and the lime block do not move.
 - With reduced motion, show the "Live" card from the start.

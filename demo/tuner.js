@@ -6,7 +6,7 @@ const groups = {
   'Hero card (ms)': [['introStep', 'Each deployment step', 100, 1500, 20], ['cardReady', 'Pause before Live', 0, 3000, 100], ['cardMove', 'Change to Live', 200, 2000, 50]],
   'Acceleration': [['navEase', 'Nav link scroll'], ['statementEase', 'Statement fill'], ['smoothing', 'Scroll smoothing (ms)', 0, 400, 10]],
   'Other scroll (px)': [['statementScroll', 'Statement fill', 200, 3000, 50], ['accordionStep', 'Per accordion item', 150, 1600, 50], ['accordionBuffer', 'Accordion buffer', 0, 400, 10]],
-  'Timing (ms)': [['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['countUp', 'Count up', 200, 4000, 100], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
+  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline shuffle', 200, 2500, 50], ['wordGlyph', 'Shuffle letter speed', 20, 200, 10], ['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['countUp', 'Count up', 200, 4000, 100], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
 };
 const btn = document.createElement('button'), box = document.createElement('aside');
 btn.className = 'tuner-btn'; btn.textContent = 'Tune motion'; btn.setAttribute('aria-expanded', 'false'); box.className = 'tuner'; box.hidden = true; box.setAttribute('aria-label', 'Motion settings');

@@ -58,6 +58,11 @@ h2{font-size:var(--fs-h2)}
 .muted{color:var(--text-secondary)}
 .eyebrow{font:500 var(--fs-eyebrow)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-accent)}
 .mark-line{position:relative;white-space:nowrap;isolation:isolate}
+.nowrap{white-space:nowrap}
+/* rotating word: the hidden words share one grid cell and reserve the width of the longest.
+   <b> shows the current text on top, so the shuffle never moves the line */
+.rotate{display:inline-grid;position:relative}.rotate>span{grid-area:1/1;visibility:hidden}
+.rotate>b{position:absolute;left:0;top:0;font-weight:inherit}
 .mark-line::before{content:"";position:absolute;z-index:-1;left:-.05em;right:-.08em;bottom:.04em;height:.34em;border-radius:6px;background:var(--bg-highlight)}
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 14px;border-radius:8px;font:600 13px/1.37 var(--heading);white-space:nowrap;transition:transform .2s,filter .2s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
