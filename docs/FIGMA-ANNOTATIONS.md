@@ -1,6 +1,6 @@
 # Figma annotations
 
-The annotations on the Homepage page of the Figma file, as of December 22, 2026, lightly edited for clarity. Each title links to its layer. For full detail and exact values, use [SPEC.md](SPEC.md).
+The annotations on the Homepage page of the Figma file, as of December 23, 2026, lightly edited for clarity. Each title links to its layer. For full detail and exact values, use [SPEC.md](SPEC.md).
 
 ## Homepage, desktop
 
@@ -12,22 +12,12 @@ The annotations on the Homepage page of the Figma file, as of December 22, 2026,
 
 - Links to sections of this page scroll smoothly to the section, stopping right below the navigation bar. 1200ms, ease-in-out cubic, shorter for short distances. Any scroll or touch from the user cancels it. Same behaviour in the mobile menu.
 
-### [Hero headline](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-324)
+### [Hero, deploying](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11445) and [Hero, live](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11598)
 
-- The last word rotates between "SaaS.", "App." and "Agent.", then starts again. Each word stays 2000ms and the change takes 800ms: the letters shuffle through random letters and settle into the next word from left to right.
-- Keep the space of the longest word so nothing moves. With reduced motion it stays on "SaaS."
-- Same behaviour on tablet and mobile.
-
-### [Hero visual](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-427)
-
-- This component transforms as the user scrolls. The animation gives the impression of a screen hijack.
-- The entire transition lasts 2800px of scroll: hold on intro 200px, transition to deployment ready 500px, hold 700px, transition to deployment failed 500px, hold 900px.
-- Easing: ease-in-out cubic on the first transition, ease-out cubic on the second. The user can stop at any point and scroll back; the animation follows the scroll in both directions.
-- Details: [Hero stages](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-11162)
-
-### [Statement](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-1219)
-
-- Once the section above completes the hijack animation, this section passes over it with the rest of the page content, and regular scroll continues.
+- The hero does not change with scroll. It scrolls away with the page.
+- The card changes by itself, in a loop: the five steps complete 520ms apart, 600ms pause, 700ms change to the "Live" card, 5000ms hold, then back to the start.
+- The card keeps its centre. The panel, the stone photo and the lime block do not move.
+- With reduced motion, show the "Live" card and do not loop.
 
 ### [Statement text](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10407)
 
@@ -85,51 +75,6 @@ The annotations on the Homepage page of the Figma file, as of December 22, 2026,
 
 ## Homepage, tablet and mobile
 
-### [Hero visual, tablet](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-1408)
+### [Hero visual, tablet](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-1408) and [mobile](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-2190)
 
-- Same concept as desktop. When this blue section reaches the navigation bar, it is pinned to the top and plays the same 3 moments as the user scrolls: intro, deployment ready, deployment failed.
-- It grows to 100vh minus the navigation bar while pinned. Total scroll: 2800px, same breakdown as desktop.
-- The hero text above scrolls away normally.
-- Details: [Hero stages](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-11162)
-
-### [Hero visual, mobile](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-2190)
-
-- Same concept as desktop. When this blue section reaches the navigation bar, it is pinned to the top and plays the same 3 moments as the user scrolls: intro, deployment ready, deployment failed.
-- It grows to 100vh minus the navigation bar while pinned. Total scroll: 2800px, same breakdown as desktop.
-- The hero text above scrolls away normally.
-- Details: [Hero stages](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-11162)
-
-## Hero stages
-
-### [Hero visual, step 1](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-9673)
-
-- This frame occupies 50% of the viewport width, minus the hero section padding. Height: 100vh minus the navigation bar.
-
-### [Deployment card, step 1](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-9678)
-
-- Every step changes from the spinner to the check icon. Hold on the last step with the spinner until the user starts to scroll.
-- The card is centred in the panel and keeps its centre during the entire animation.
-
-### [Panel](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-9779)
-
-- The container extends towards the left, covering the content of the hero and revealing the "Your deployment is ready" text.
-
-### [Deployment card, step 2](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10361)
-
-- As the user starts scrolling, the card transforms into this layout. It keeps its position and changes its height from the centre.
-
-### ["or is it?"](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10072)
-
-- Fades in without displacing the large headline.
-
-### [Blueprint cards](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10073)
-
-- All blueprint cards slide from behind the main card to their final position with an easing acceleration.
-
-### [Status tag](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10315)
-
-- Changes from its previous state with a crossfade.
-
-### [Card icon](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-10320)
-
-- Changes with a crossfade.
+- Same card loop as desktop. The panel is not pinned and does not change with scroll.

@@ -15,7 +15,7 @@ Build the Terminum website from this repo and the [Figma file](https://www.figma
 ## Which source wins
 
 1. Motion and behaviour: `docs/SPEC.md`, then the demo.
-2. Homepage look and copy: the "Homepage / Desktop / Light" frame in Figma.
+2. Homepage look and copy: the [Homepage / Desktop / Light](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-291) frame in Figma. For the hero, use [Hero, deploying](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11445) and [Hero, live](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11598) instead.
 3. The homepage tablet, mobile and dark frames in Figma lag behind desktop light in places. Follow the demo and the spec there.
 4. Team and Contact: the Figma frames for those pages.
 
@@ -38,7 +38,7 @@ If two sources still disagree, ask. Do not guess.
 1. Tokens, fonts and the light and dark themes.
 2. Shared components, navigation and footer.
 3. The homepage as a static page at all three breakpoints.
-4. Homepage motion, in page order: hero, statement, how it works, then the smaller animations.
+4. Homepage motion, in page order: hero card loop, statement, how it works, then the smaller animations.
 5. Team and Contact, with the form states.
 6. The acceptance checklist in the spec, at every size it lists.
 

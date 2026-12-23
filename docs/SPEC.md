@@ -17,7 +17,7 @@ Rebuild the Terminum homepage so that it looks like the Figma file and moves lik
 
 Content that is not in the main layout sits in separate Figma sections:
 
-- [Hero stages](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-11162)
+- [Hero, deploying](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11445) and [Hero, live](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=43-11598). These two frames replace the hero in the main layout.
 - [Use case tabs](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=20-9377)
 - [How it works, accordion and UI screens](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=19-7200)
 - [FAQs](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=21-11235)
@@ -67,15 +67,10 @@ Scroll animations are a direct function of scroll position, so they run in both 
 | Setting | Config key | Value |
 | --- | --- | --- |
 | Scroll smoothing | `smoothing` | 90ms |
-| Hold on intro | `heroHold1` | 200px |
-| Intro to deployment ready | `heroMove1` | 500px, easeInOutCubic |
-| Hold on deployment ready | `heroHold2` | 700px |
-| Ready to deployment failed | `heroMove2` | 500px, easeOutCubic |
-| Hold on deployment failed | `heroHold3` | 900px |
-| Delay between blueprint cards | `cardStagger` | 0.06 of the 500px |
-| Deployment steps on load | `introStep` | 520ms each |
-| Headline word stays | `wordHold` | 2000ms |
-| Headline word shuffle | `wordMove`, `wordGlyph` | 800ms, a new random letter every 50ms |
+| Deployment step in the hero card | `introStep` | 520ms each |
+| Pause before the card changes | `cardReady` | 600ms |
+| Card changes to Live, and back | `cardMove` | 700ms, `cubic-bezier(.65, 0, .35, 1)` |
+| Live card stays | `cardLive` | 5000ms |
 | Statement fill | `statementScroll` | 1400px, linear |
 | Accordion item | `accordionStep` | 700px each, plus a 100px buffer (accordionBuffer) and a 500ms minimum time (accordionDwell) |
 | Processing chip | `flowStep` | 420ms each |
@@ -88,59 +83,31 @@ easeOutCubic   = t => 1 - (1 - t) ** 3
 easeInOutCubic = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 ```
 
-## Hero: three moments over 2800px
+## Hero
 
-The hero stays pinned under the navigation bar for 2800px of scroll while the blue panel plays three moments. The container is `stage + 2800px + stage` tall. The extra stage lets the next section slide up over the panel while it is still pinned.
+The hero does not react to scroll. It is a normal section that scrolls away with the page. The only motion is the deployment card, which changes by itself from “Deploying” to “Live” in a loop.
 
-| Scroll | What the user sees |
-| --- | --- |
-| 0 to 200px | Intro, still. |
-| 200 to 700px | Transition to “Your deployment is ready”. |
-| 700 to 1400px | Deployment ready, still. |
-| 1400 to 1900px | Transition to “or is it?”. |
-| 1900 to 2800px | Deployment failed, still. |
-| After 2800px | The rest of the page passes over the pinned panel, then normal scroll. |
+### Layout
 
-### Rotating headline word
+- Desktop has two equal columns: copy on the left, blue panel on the right. The panel is 50vw minus the 12px margin. The section is at least one stage tall, up to 920px, and grows if the copy needs more room.
+- The headline is “Deploy your app. Our agent keeps it running”, with the highlight behind “running”. On desktop it is at most 11.4em wide, so “running” sits on its own line at 1600px.
+- The agent command box now sits in the hero, below the buttons. It is no longer in “Your first deployment”.
+- The stone photo and the lime block stay in place.
 
-- The last word of the headline rotates between “SaaS.”, “App.” and “Agent.”, then starts again. The full stop belongs to the word.
-- Each word stays for 2000ms, then its letters shuffle into the next word in 800ms. Every letter that is shuffling shows a new random letter every 50ms.
-- The letters start and settle from left to right. Letter `c` starts at `c / longer length × 0.3` of the time and settles at `0.4 + 0.6 × c / new length`. When the next word is shorter, the extra letters disappear 0.3 after they start.
-- Use only `bcdghnpqsvxz` as random letters, with a capital in the first position. They have similar widths and no vowels, so they do not spell words by accident.
-- Nothing around the word moves. Hidden copies of the three words reserve the width of the longest one, and the visible word sits on top.
-- Screen readers get one fixed sentence that ends with “SaaS, app or agent.” With reduced motion the word stays on “SaaS.”
+### Card loop
 
-### On load
+1. The card shows five steps. Each one turns from spinner to green check, 520ms apart. The first check appears after about 730ms.
+2. When the last step is checked, wait 600ms.
+3. The card changes to “Live” in 700ms.
+4. The “Live” card stays for 5000ms.
+5. The card changes back in 700ms with all steps reset, and the loop starts again.
 
-- The deployment card shows five steps. Each one turns from spinner to green check, 520ms apart.
-- The last step keeps spinning until the user starts to scroll, then it completes.
+### Card change
 
-### Intro to deployment ready
-
-- The panel covers the right half of the screen: 50vw minus the 12px margin. Its left edge moves to the page margin and covers the hero text. Animate `clip-path: inset(0 0 0 X round 16px)`, not width, so the texture does not stretch.
-- The deployment card keeps its centre and changes from 472 × 356 to 434 × 470. It never moves sideways.
-- The steps fade out in the first 40% of the transition. The publish summary fades in between 30% and 70%.
-- The status tag crossfades from “Deploying” to “Live”.
-- The stone and lime shapes slide out to the bottom right.
-- The headline “Your deployment is ready” is uncovered by the panel edge.
-
-### Deployment ready to failed
-
-- Five blueprint cards slide out from behind the deployment card. They start at its centre at 72% scale and 14° of extra rotation, and settle at 100% and their final angle.
-- The tag crossfades to “Deployment Needs Attention”, and the check icon to the annoyed face, between 10% and 60% of the transition.
-- “or is it?” fades in between 45% and 85%. Reserve its space from the start so the headline does not move.
-
-Final centre of each blueprint card, measured from the centre of the deployment card:
-
-| Card | x | y |
-| --- | --- | --- |
-| Receipt | 320px | 191px |
-| Support email | 284px | −259px |
-| Bill spike | −318px | 215px |
-| Vulnerability | −351px | −175px |
-| SEO audit | −44px | −309px |
-
-The card cluster scales down as one group when the panel is shorter than 880px or narrower than 720px.
+- The card keeps its centre and changes from 472 × 356 to 434 × 470.
+- The steps and the “Deploying” tag fade out in the first 40% of the change. The publish summary and the “Live” tag fade in between 30% and 80%.
+- When the panel is too small for the card, scale the whole card down as one piece.
+- Stop the loop when less than 25% of the panel is visible. When it comes back, start again from the current card.
 
 ## Stats and statement
 
@@ -180,7 +147,7 @@ The card cluster scales down as one group when the panel is shorter than 880px o
 
 | Element | Behaviour |
 | --- | --- |
-| Agent selector | Dropdown with Claude, Codex and Gemini CLI. The command on the right changes with the selection. |
+| Agent selector | Dropdown with Claude, Codex and Gemini CLI. The command changes with the selection. It sits in the hero. |
 | Copy buttons | Copy the command or the email address and confirm with a short message. |
 | Migration tabs | Vercel, Railway, Cloudflare. Terminal lines appear one by one, 380ms apart, on each selection. |
 | FAQ | One item open at a time. A click on the open item closes it. |
@@ -188,19 +155,14 @@ The card cluster scales down as one group when the panel is shorter than 880px o
 
 ## Tablet and mobile
 
-The hero keeps the same idea: the blue panel pins and plays the same three moments over the same 2800px.
-
-- The hero text scrolls away normally. When the blue panel reaches the navigation bar it pins, one stage tall, and the 2800px start there.
-- The panel is already full width, so there is no left-edge movement. The headline fades in above the card instead, and the card moves down to the centre of the space left below it.
-- The deployment steps start when 45% of the panel is visible.
-- On mobile, multiply the horizontal offsets of the blueprint cards by 0.66. They may run off the panel edges.
+- The hero stacks: copy first, then the blue panel. The hero is not pinned. The panel is 620px tall on tablet and 420px on mobile, and plays the same card loop.
 - The statement pins and fills the same way as on desktop.
 - How it works is a regular accordion with no pinning. Each item contains its own copy and its own UI visual, which plays when the item opens. The first item is open on load.
 
 Where the Figma tablet and mobile frames differ from desktop, follow desktop:
 
 - The stats sit below the blue panel, not inside it.
-- “Your first deployment” has no “from Your Dashboard / with Your Agent” tabs. The three steps come first and the agent command follows.
+- “Your first deployment” has no “from Your Dashboard / with Your Agent” tabs. It has the three steps only. The agent command is in the hero.
 
 ## Dark mode, accessibility and performance
 
@@ -212,13 +174,14 @@ Where the Figma tablet and mobile frames differ from desktop, follow desktop:
 
 **Accessibility**
 
-- With `prefers-reduced-motion`, scroll moments switch instantly halfway through each transition, the statement is already full, the stats show their final value, and timed sequences finish at once.
+- With `prefers-reduced-motion`, the hero card shows “Live” and does not change, the statement is already full, the stats show their final value, and timed sequences finish at once.
 - Tabs use `role="tab"` with arrow keys. Accordion buttons set `aria-expanded`. Every control shows a visible focus ring.
+- The hero panel is an illustration. Give it one text description and hide its content from screen readers.
 - The statement is read as one sentence by screen readers, not word by word.
 
 **Performance**
 
-- Scroll frames change `transform`, `opacity` and `clip-path`. The one exception is the deployment card, which changes width and height.
+- Animate `transform` and `opacity`. The one exception is the hero card, which changes width and height.
 - Use `svh` for stage height so mobile browser bars do not cause jumps.
 - No parent of a sticky element may have `overflow: hidden`. Use `overflow-x: clip` on the body.
 
@@ -238,15 +201,13 @@ The demo and Figma contain copy and numbers that the client has not confirmed.
 
 Test at 1600 × 900, 1280 × 720, 834 × 1112 and 390 × 844, in light and dark.
 
-- [ ] The hero stays pinned for 2800px and each moment starts at the scroll position in the table.
-- [ ] Scrolling back plays every hero moment in reverse.
-- [ ] The deployment card centre does not move on desktop.
-- [ ] The hero headline keeps its line breaks and height with all three rotating words.
-- [ ] The headline does not move when “or is it?” appears.
-- [ ] The stats section slides over the pinned panel with no gap or jump.
+- [ ] The hero scrolls away like any other section and does not change with scroll.
+- [ ] The card goes from “Deploying” to “Live” and back on its own, with the timing in the table.
+- [ ] The card centre does not move while its size changes.
+- [ ] The agent command box is in the hero and works for Claude, Codex and Gemini CLI.
 - [ ] The statement is empty when it pins and full when it releases.
 - [ ] Scrolling down, the accordion changes at 800, 1500 and 2200px. Scrolling up, it changes at 2000, 1300 and 600px. A fast flick never flashes through the items, and a click never leaves it out of step with the scroll.
-- [ ] On tablet and mobile the blue panel pins and the accordion does not.
+- [ ] On tablet and mobile neither the hero nor the accordion pins.
 - [ ] There is no horizontal scroll at any width.
 - [ ] With reduced motion on, all content is reachable and readable.
 - [ ] The tuning panel is not in the production build.

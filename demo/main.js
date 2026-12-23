@@ -80,32 +80,17 @@ function playFlow(f) {
 function openOnly(items, target) { items.forEach(it => { const o = it === target; it.classList.toggle('open', o); $('button', it).setAttribute('aria-expanded', o); }); }
 
 /* ---------- Hero ---------- */
-const hero = $('.hero'), copy = $('.hero-copy'), panel = $('.panel-clip'), pcopy = $('.panel-copy'), punch = $('.punch');
-const cluster = $('.cluster'), deploy = $('.deploy'), issues = $$('.issue'), introSteps = $$('.deploy .steps li');
-const st = ['.s1', '.s2', '.s3'].map(s => $(s, deploy)), vSteps = $('.view.steps-view', deploy), vSum = $('.view.summary', deploy);
-const icoOk = $('.art .ok', deploy), icoBad = $('.art .bad', deploy), stone = $('.deco.stone'), lime = $('.deco.lime');
-/* final centre of each blueprint card, measured from the centre of the deploy card, at scale 1 */
-const POS = { receipt: [320, 191], email: [284, -259], bill: [-318, 215], vulnerability: [-351, -175], seo: [-44, -309] };
+const panel = $('.hero-panel'), deploy = $('.deploy'), introSteps = $$('.deploy .steps li');
 let G = {};
 function measure() {
-  const y = scrollY, W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
+  const d = desktop.matches;
   const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
-  root.style.setProperty('--hero-scroll', M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3);
+  root.style.setProperty('--card-move', M.cardMove + 'ms');
   root.style.setProperty('--fill-scroll', M.statementScroll);
   root.style.setProperty('--how-scroll', M.accordionStep * 4);
   root.style.setProperty('--fade', M.flowFade + 'ms');
-  G = { d, W, H, start: d ? 0 : copy.offsetHeight + top(hero) - nav };
-  if (d) {
-    G.clip = innerWidth / 2 - 12; G.x = G.clip + (W - G.clip) / 2; G.y1 = G.y2 = H / 2;
-    G.s = Math.min(1, H / 880, (W - G.clip) / 720); G.sx = 1;
-  } else {
-    const text = pcopy.offsetTop + $('h2', pcopy).offsetHeight + punch.offsetHeight + 8, room = H - text;
-    G.clip = 0; G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
-    G.s = Math.min(mobile.matches ? .72 : .9, (W - 34) / 472, (room - 40) / 470); G.sx = mobile.matches ? .66 : 1;
-  }
-  const pw = W - G.clip, k = d ? .5 : .42;
-  Object.assign(stone.style, { left: G.clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
-  Object.assign(lime.style, { left: G.clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
+  G = { d };
+  deploy.style.setProperty('--s', Math.min(1, (panel.offsetWidth - 34) / 472, (panel.offsetHeight - 40) / 470));   // the card scales down as one piece on small panels
   // accordion: reserve the height of the tallest open item so nothing below jumps
   if (d) {
     const vh = innerHeight, tight = clamp((vh - 680) / 260);
@@ -119,36 +104,20 @@ function measure() {
   $$('.blue').forEach(b => { if (b.offsetHeight) b.style.setProperty('--s', Math.min(1, (b.offsetHeight - 24) / 990, b.offsetWidth * (mobile.matches ? .84 : .9) / 420)); });
   $$('.tabs').forEach(moveThumb);
 }
-function renderHero(y) {
-  const a0 = seg(y, M.heroHold1, M.heroMove1), b0 = seg(y, M.heroHold1 + M.heroMove1 + M.heroHold2, M.heroMove2);
-  const a = ease(M.heroEase1, a0), op = (el, v) => el.style.opacity = clamp(v);
-  panel.style.setProperty('--clip-left', G.clip * (1 - a) + 'px');
-  if (y > 2) finishIntro();
-  // card: same centre, new size
-  cluster.style.transform = `translate(${G.x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
-  deploy.style.width = lerp(472, 434, a) + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
-  op(vSteps, 1 - a * 2.500); op(vSum, (a - .3) / .4);
-  op(st[0], 1 - (a - .25) / .25); op(st[1], Math.min((a - .5) / .3, 1 - (b0 - .1) / .3)); op(st[2], (b0 - .3) / .3);
-  op(icoOk, 1 - (b0 - .1) / .3); op(icoBad, (b0 - .3) / .3);
-  stone.style.transform = `translate(${a * 105}%,${a * 30}%)`; lime.style.transform = `translate(${a * 60}%,${a * 110}%)`;
-  op(pcopy, G.d ? 1 : (a - .35) / .5); pcopy.style.visibility = a > .02 ? 'visible' : 'hidden';
-  op(punch, (b0 - .45) / .4);
-  issues.forEach((el, i) => {
-    const t = seg(b0, i * M.cardStagger, 1 - (issues.length - 1) * M.cardStagger), c = ease(M.heroEase2, t), [x, yy] = POS[el.dataset.card];
-    el.style.visibility = t > 0 ? 'visible' : 'hidden'; op(el, t * 5);
-    el.style.transform = `translate(-50%,-50%) translate(${x * G.sx * c}px,${yy * c}px) rotate(${(1 - c) * (x < 0 ? 14 : -14)}deg) scale(${lerp(.72, 1, c)})`;
-  });
-  window.dispatchEvent(new CustomEvent('heroscroll', { detail: { y, stage: b0 >= 1 ? 'Deployment failed' : b0 > 0 ? 'Moving to failed' : a0 >= 1 ? 'Deployment ready' : a0 > 0 ? 'Moving to ready' : 'Intro' } }));
-}
-/* steps complete one by one on load. The last one keeps spinning until the visitor scrolls. */
+/* The card loops on its own: steps complete one by one -> pause -> live -> hold -> start again.
+   It stops while the panel is off screen. With reduced motion it shows the live state and does not move. */
 function setStep(i, s) { const li = introSteps[i]; li.className = s; $('time', li).textContent = s === 'done' ? li.dataset.t : s === 'run' ? 'Running' : ''; }
-let introDone = false;
-function playIntro() {
-  clearTimers(introSteps); introDone = false; introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
-  const d = reduced.matches ? 0 : M.introStep;
-  for (let i = 0; i < 4; i++) later(introSteps, () => { setStep(i, 'done'); setStep(i + 1, 'run'); }, d * (i + 1.4));
+function setLive(on) { deploy.classList.toggle('live', on); window.dispatchEvent(new CustomEvent('herocard', { detail: on ? 'Live' : 'Deploying' })); }
+function playSteps(delay = 0) {
+  clearTimers(deploy); setLive(false); introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
+  introSteps.forEach((_, i) => later(deploy, () => { setStep(i, 'done'); if (introSteps[i + 1]) setStep(i + 1, 'run'); }, delay + M.introStep * (i + 1.4)));
+  later(deploy, holdLive, delay + M.introStep * (introSteps.length + .4) + M.cardReady);
 }
-function finishIntro() { if (introDone) return; introDone = true; clearTimers(introSteps); introSteps.forEach((_, i) => setStep(i, 'done')); }
+function holdLive() { clearTimers(deploy); setLive(true); later(deploy, () => playSteps(M.cardMove), M.cardMove + M.cardLive); }
+function startCard() {
+  if (reduced.matches) { introSteps.forEach((_, i) => setStep(i, 'done')); setLive(true); return; }
+  new IntersectionObserver(es => { if (!es.at(-1).isIntersecting) clearTimers(deploy); else deploy.classList.contains('live') ? holdLive() : playSteps(); }, { threshold: .25 }).observe(panel);
+}
 
 /* ---------- Statement ---------- */
 const sTitle = $('.statement h2'), words = sTitle.textContent.trim().split(/\s+/);
@@ -265,35 +234,6 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Play once when visible ---------- */
-/* Rotating word in the hero headline: letters shuffle and settle from left to right.
-   Stays on the first word with reduced motion. */
-{
-  const GLYPHS = 'bcdghnpqsvxz', out = $('.rotate b'), words = $$('.rotate span').map(w => w.textContent);
-  const glyph = up => { const g = GLYPHS[Math.random() * GLYPHS.length | 0]; return up ? g.toUpperCase() : g; };
-  let i = 0;
-  const shuffle = (from, to, done) => {
-    const n = Math.max(from.length, to.length), t0 = performance.now(); let tick = -1, noise = [];
-    const frame = now => {
-      const t = now - t0, p = t / M.wordMove;
-      if (p >= 1) { out.textContent = to; done(); return; }
-      const k = Math.floor(t / M.wordGlyph);
-      if (k !== tick) { tick = k; noise = Array.from({ length: n }, (_, c) => glyph(c === 0)); }
-      let s = '';
-      for (let c = 0; c < n; c++) {
-        const start = c / n * .3, end = c < to.length ? .4 + .6 * c / to.length : start + .3;   // extra letters of a longer word leave early
-        s += p < start ? from[c] || '' : p < end ? noise[c] : to[c] || '';
-      }
-      out.textContent = s; requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  };
-  const next = () => {
-    if (document.hidden || reduced.matches) { if (reduced.matches) out.textContent = words[i = 0]; setTimeout(next, M.wordHold); return; }
-    const from = words[i]; i = (i + 1) % words.length;
-    shuffle(from, words[i], () => setTimeout(next, M.wordHold));
-  };
-  setTimeout(next, M.wordHold);
-}
 function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
 $$('.stat b').forEach((b, i) => { const n = +b.dataset.n; b.textContent = reduced.matches ? n + '%' : '0%'; once(b, .6, () => { const t0 = performance.now() + (desktop.matches ? i * 120 : 0); if (reduced.matches) return; (function f(t) { const p = clamp((t - t0) / M.countUp); b.textContent = Math.round(n * EASE.easeOutCubic(p)) + '%'; if (p < 1) requestAnimationFrame(f); })(t0); }); });
 once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));
@@ -304,12 +244,12 @@ let pos = null, last = 0;
 function frame(t) {
   const target = scrollY, dt = Math.min(64, t - last); last = t;
   if (pos === null || M.smoothing <= 0 || reduced.matches) pos = target; else { pos += (target - pos) * (1 - Math.exp(-dt / M.smoothing)); if (Math.abs(target - pos) < .3) pos = target; }
-  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; const h = pos - G.start; if (h < M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3 + G.H * 1.5 || !frame.past) { renderHero(h); frame.past = h > 9e3; } renderStatement(pos); renderHow(pos); }
+  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; renderStatement(pos); renderHow(pos); }
   requestAnimationFrame(frame);
 }
-introSteps.forEach((_, i) => setStep(i, i ? "wait" : "run"));
+introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
 const refresh = window.refreshMotion = () => { measure(); measure(); frame.dirty = true; };
-openOnly(accs, accs[0]); refresh(); once(panel, desktop.matches ? 0 : .45, playIntro); requestAnimationFrame(frame);
+openOnly(accs, accs[0]); refresh(); startCard(); requestAnimationFrame(frame);
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
-window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
+window.replayCard = () => { scrollTo({ top: 0 }); if (!reduced.matches) playSteps(); };
 }

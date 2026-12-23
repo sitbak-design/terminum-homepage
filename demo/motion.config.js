@@ -3,21 +3,11 @@
 window.MOTION_DEFAULTS = {
   smoothing: 90,            // time constant of the scroll follow. 0 = locked to the scrollbar
 
-  // Hero: 200 + 500 + 700 + 500 + 900 = 2800px
-  heroHold1: 200,           // intro stays still
-  heroMove1: 500,           // intro -> deployment ready
-  heroHold2: 700,           // deployment ready stays still
-  heroMove2: 500,           // deployment ready -> deployment failed
-  heroHold3: 900,           // deployment failed stays still, then the page slides over it
-  heroEase1: 'easeInOutCubic',
-  heroEase2: 'easeOutCubic',
-  cardStagger: 0.06,        // delay between blueprint cards, as a share of heroMove2
-
-  introStep: 520,           // time between two deployment steps completing on load
-
-  wordHold: 2000,           // hero headline: time each rotating word stays (SaaS, App, Agent)
-  wordMove: 800,            // time the letters take to shuffle into the next word
-  wordGlyph: 50,            // time each random letter shows during the shuffle
+  // Hero: the deployment card changes on its own, in a loop. It does not depend on scroll
+  introStep: 520,           // time between two deployment steps completing
+  cardReady: 600,           // pause after the last step, before the card changes
+  cardMove: 700,            // time the card takes to change from Deploying to Live, and back
+  cardLive: 5000,           // time the Live card stays before the loop starts again
 
   statementScroll: 1400,    // pinned word fill
   statementEase: 'linear',
