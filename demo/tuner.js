@@ -1,12 +1,12 @@
 /* Review tool only: sliders for the values in motion.config.js. Remove tuner.js and tuner.css in production. */
 {
 const M = window.MOTION, D = window.MOTION_DEFAULTS, KEY = 'terminum-motion-v1';
-try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) if (k in D && !(k === 'accordionStep' && s[k] === 400)) M[k] = s[k]; /* 400 was the previous default */ } catch {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) if (k in D && !(k === 'accordionStep' && s[k] === 400) && !(k === 'wordMove' && s[k] === 600)) M[k] = s[k]; /* skip previous defaults */ } catch {}
 const groups = {
   'Hero scroll (px)': [['heroHold1', 'Hold on intro', 0, 1500, 50], ['heroMove1', 'Move to ready', 100, 2000, 50], ['heroHold2', 'Hold on ready', 0, 2000, 50], ['heroMove2', 'Move to failed', 100, 2000, 50], ['heroHold3', 'Hold on failed', 0, 2000, 50]],
   'Acceleration': [['heroEase1', 'Move to ready'], ['heroEase2', 'Cards sliding out'], ['navEase', 'Nav link scroll'], ['statementEase', 'Statement fill'], ['smoothing', 'Scroll smoothing (ms)', 0, 400, 10], ['cardStagger', 'Card stagger', 0, .2, .01]],
   'Other scroll (px)': [['statementScroll', 'Statement fill', 200, 3000, 50], ['accordionStep', 'Per accordion item', 150, 1600, 50], ['accordionBuffer', 'Accordion buffer', 0, 400, 10]],
-  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline word change', 100, 1500, 50], ['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['introStep', 'Deployment step', 100, 1500, 20], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['countUp', 'Count up', 200, 4000, 100], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
+  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline shuffle', 200, 2500, 50], ['wordGlyph', 'Shuffle letter speed', 20, 200, 10], ['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['introStep', 'Deployment step', 100, 1500, 20], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['countUp', 'Count up', 200, 4000, 100], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
 };
 const btn = document.createElement('button'), box = document.createElement('aside');
 btn.className = 'tuner-btn'; btn.textContent = 'Tune motion'; btn.setAttribute('aria-expanded', 'false'); box.className = 'tuner'; box.hidden = true; box.setAttribute('aria-label', 'Motion settings');

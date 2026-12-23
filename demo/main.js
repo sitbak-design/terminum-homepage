@@ -265,16 +265,32 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Play once when visible ---------- */
-/* Rotating word in the hero headline. Stays on the first word with reduced motion. */
+/* Rotating word in the hero headline: letters shuffle and settle from left to right.
+   Stays on the first word with reduced motion. */
 {
-  const box = $('.rotate'), ws = [...box.children]; let i = 0;
+  const GLYPHS = 'bcdghnpqsvxz', out = $('.rotate b'), words = $$('.rotate span').map(w => w.textContent);
+  const glyph = up => { const g = GLYPHS[Math.random() * GLYPHS.length | 0]; return up ? g.toUpperCase() : g; };
+  let i = 0;
+  const shuffle = (from, to, done) => {
+    const n = Math.max(from.length, to.length), t0 = performance.now(); let tick = -1, noise = [];
+    const frame = now => {
+      const t = now - t0, p = t / M.wordMove;
+      if (p >= 1) { out.textContent = to; done(); return; }
+      const k = Math.floor(t / M.wordGlyph);
+      if (k !== tick) { tick = k; noise = Array.from({ length: n }, (_, c) => glyph(c === 0)); }
+      let s = '';
+      for (let c = 0; c < n; c++) {
+        const start = c / n * .3, end = c < to.length ? .4 + .6 * c / to.length : start + .3;   // extra letters of a longer word leave early
+        s += p < start ? from[c] || '' : p < end ? noise[c] : to[c] || '';
+      }
+      out.textContent = s; requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
   const next = () => {
-    if (!document.hidden && !reduced.matches) {
-      box.style.setProperty('--word-move', M.wordMove + 'ms'); box.classList.add('run');
-      const old = ws[i]; i = (i + 1) % ws.length;
-      ws.forEach(w => w.classList.remove('off')); old.classList.replace('on', 'off'); ws[i].classList.add('on');
-    }
-    setTimeout(next, M.wordHold + M.wordMove);
+    if (document.hidden || reduced.matches) { if (reduced.matches) out.textContent = words[i = 0]; setTimeout(next, M.wordHold); return; }
+    const from = words[i]; i = (i + 1) % words.length;
+    shuffle(from, words[i], () => setTimeout(next, M.wordHold));
   };
   setTimeout(next, M.wordHold);
 }

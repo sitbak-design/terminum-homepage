@@ -14,7 +14,7 @@ The annotations on the Homepage page of the Figma file, as of December 22, 2026,
 
 ### [Hero headline](https://www.figma.com/design/5oVBqq42aFSiMTqAfU4Mu0/Untitled?node-id=12-324)
 
-- The last word rotates between "SaaS.", "App." and "Agent.", then starts again. Each word stays 2000ms and the change takes 600ms: the old word moves up and fades out, then the new one comes in from below.
+- The last word rotates between "SaaS.", "App." and "Agent.", then starts again. Each word stays 2000ms and the change takes 800ms: the letters shuffle through random letters and settle into the next word from left to right.
 - Keep the space of the longest word so nothing moves. With reduced motion it stays on "SaaS."
 - Same behaviour on tablet and mobile.
 
